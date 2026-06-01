@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3v3x3x3x3x3"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud_script")
+
+[node name="TopPanel" type="HBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="BudgetLabel" type="Label" parent="TopPanel"]
+layout_mode = 2
+text = "Бюджет: 100000 ₽"
+
+[node name="RatingLabel" type="Label" parent="TopPanel"]
+layout_mode = 2
+text = "Рейтинг: 50%"
+
+[node name="HateLabel" type="Label" parent="TopPanel"]
+layout_mode = 2
+text = "Ненависть: 10%"
+
+[node name="EnergyLabel" type="Label" parent="TopPanel"]
+layout_mode = 2
+text = "Бодрость: 100%"
+
+[node name="LawDisplay" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LawText" type="Label" parent="LawDisplay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Нажмите «Принять закон»"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomPanel" type="HBoxContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="AcceptButton" type="Button" parent="BottomPanel"]
+layout_mode = 2
+text = "Принять закон"
+
+[node name="VoteButton" type="Button" parent="BottomPanel"]
+layout_mode = 2
+text = "Голосовать"
+
+[node name="DodgeButton" type="Button" parent="BottomPanel"]
+layout_mode = 2
+text = "Уклониться"
+
+[node name="BribeButton" type="Button" parent="BottomPanel"]
+layout_mode = 2
+text = "Взятка"
+
+[gd_resource type="GDScript" id="1_hud_script" path="res://scripts/HUD.gd"]

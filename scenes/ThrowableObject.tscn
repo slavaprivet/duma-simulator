@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4v4x4x4x4x4"]
+
+[node name="ThrowableObject" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+max_contacts_reported = 1
+contact_monitor = true
+script = ExtResource("1_throwable")
+
+[node name="MeshInstance3D" type="CSGBox3D" parent="."]
+size = Vector3(0.3, 0.3, 0.3)
+material = SubResource("StandardMaterial3D_object")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_object")
+
+[sub_resource id="StandardMaterial3D_object" type="StandardMaterial3D"]
+albedo_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource id="BoxShape3D_object" type="BoxShape3D"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[gd_resource type="GDScript" id="1_throwable" path="res://scripts/Throwable.gd"]

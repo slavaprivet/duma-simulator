@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://c2v2x2x2x2x2"]
+
+[node name="Player" type="RigidBody3D" groups=["player"]]
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="Body" type="CSGSphere3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+radius = 0.6
+material = SubResource("StandardMaterial3D_suit")
+
+[node name="Head" type="CSGSphere3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+radius = 0.3
+material = SubResource("StandardMaterial3D_skin")
+
+[node name="LegL" type="CSGSphere3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.4, 0)
+radius = 0.15
+material = SubResource("StandardMaterial3D_suit")
+
+[node name="LegR" type="CSGSphere3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.4, 0)
+radius = 0.15
+material = SubResource("StandardMaterial3D_suit")
+
+[node name="Tie" type="CSGBox3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.55)
+size = Vector3(0.1, 0.4, 0.05)
+material = SubResource("StandardMaterial3D_tie")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 2, 4)
+
+[sub_resource id="CapsuleShape3D_player" type="CapsuleShape3D"]
+radius = 0.6
+height = 2.0
+
+[sub_resource id="StandardMaterial3D_suit" type="StandardMaterial3D"]
+albedo_color = Color(0, 0.1, 0.3, 1)
+
+[sub_resource id="StandardMaterial3D_skin" type="StandardMaterial3D"]
+albedo_color = Color(1, 0.8, 0.7, 1)
+
+[sub_resource id="StandardMaterial3D_tie" type="StandardMaterial3D"]
+albedo_color = Color(0.8, 0, 0, 1)
+
+[gd_resource type="GDScript" id="1_controller" path="res://scripts/PlayerController.gd"]

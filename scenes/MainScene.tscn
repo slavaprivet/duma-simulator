@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1v1x1x1x1x1"]
+
+[node name="MainScene" type="Node3D"]
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="Tribune" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Base" type="CSGCylinder3D" parent="Tribune"]
+use_collision = true
+radius = 1.0
+height = 1.0
+material = SubResource("StandardMaterial3D_tribune")
+
+[node name="Table" type="CSGBox3D" parent="Tribune"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+use_collision = true
+size = Vector3(2, 0.2, 1)
+material = SubResource("StandardMaterial3D_tribune")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[sub_resource id="StandardMaterial3D_floor" type="StandardMaterial3D"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource id="StandardMaterial3D_tribune" type="StandardMaterial3D"]
+albedo_color = Color(0.39, 0.26, 0.13, 1)
+
+[sub_resource id="Environment_main" type="Environment"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+reflected_light_source = 2
+
+[sub_resource id="Sky_main" type="Sky"]
+sky_material = SubResource("ProceduralSkyMaterial_main")
+
+[sub_resource id="ProceduralSkyMaterial_main" type="ProceduralSkyMaterial"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
