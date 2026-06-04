@@ -1,4 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://c3v3x3x3x3x3"]
+[gd_scene load_steps=3 format=3 uid="uid://c3v3x3x3x3x3"]
+
+[ext_resource type="Script" path="res://scripts/HUD.gd" id="1_hud_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_law"]
+bg_color = Color(0, 0, 0, 0.588235)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud_script")
@@ -8,6 +17,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 50.0
 grow_horizontal = 2
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="BudgetLabel" type="Label" parent="TopPanel"]
@@ -38,6 +48,7 @@ offset_right = 300.0
 offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_law")
 
 [node name="LawText" type="Label" parent="LawDisplay"]
 layout_mode = 1
@@ -59,6 +70,7 @@ anchor_bottom = 1.0
 offset_top = -100.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 15
 alignment = 1
 
 [node name="AcceptButton" type="Button" parent="BottomPanel"]
@@ -76,5 +88,3 @@ text = "Уклониться"
 [node name="BribeButton" type="Button" parent="BottomPanel"]
 layout_mode = 2
 text = "Взятка"
-
-[gd_resource type="GDScript" id="1_hud_script" path="res://scripts/HUD.gd"]

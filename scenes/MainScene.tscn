@@ -1,4 +1,25 @@
-[gd_scene load_steps=2 format=3 uid="uid://c1v1x1x1x1x1"]
+[gd_scene load_steps=7 format=3 uid="uid://c1v1x1x1x1x1"]
+
+[ext_resource type="PackedScene" uid="uid://c2v2x2x2x2x2" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://c3v3x3x3x3x3" path="res://scenes/HUD.tscn" id="2_hud"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tribune"]
+albedo_color = Color(0.39, 0.26, 0.13, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_main"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_main")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+reflected_light_source = 2
 
 [node name="MainScene" type="Node3D"]
 
@@ -30,20 +51,7 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
 
-[sub_resource id="StandardMaterial3D_floor" type="StandardMaterial3D"]
-albedo_color = Color(0.5, 0.5, 0.5, 1)
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
 
-[sub_resource id="StandardMaterial3D_tribune" type="StandardMaterial3D"]
-albedo_color = Color(0.39, 0.26, 0.13, 1)
-
-[sub_resource id="Environment_main" type="Environment"]
-background_mode = 2
-sky = SubResource("Sky_main")
-ambient_light_source = 3
-reflected_light_source = 2
-
-[sub_resource id="Sky_main" type="Sky"]
-sky_material = SubResource("ProceduralSkyMaterial_main")
-
-[sub_resource id="ProceduralSkyMaterial_main" type="ProceduralSkyMaterial"]
-sky_top_color = Color(0.38, 0.45, 0.55, 1)
+[node name="HUD" parent="." instance=ExtResource("2_hud")]

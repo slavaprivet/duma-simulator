@@ -1,4 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://c2v2x2x2x2x2"]
+[gd_scene load_steps=6 format=3 uid="uid://c2v2x2x2x2x2"]
+
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="1_controller"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.6
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_suit"]
+albedo_color = Color(0, 0.1, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(1, 0.8, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tie"]
+albedo_color = Color(0.8, 0, 0, 1)
 
 [node name="Player" type="RigidBody3D" groups=["player"]]
 axis_lock_angular_x = true
@@ -41,18 +56,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot"]
 transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 2, 4)
-
-[sub_resource id="CapsuleShape3D_player" type="CapsuleShape3D"]
-radius = 0.6
-height = 2.0
-
-[sub_resource id="StandardMaterial3D_suit" type="StandardMaterial3D"]
-albedo_color = Color(0, 0.1, 0.3, 1)
-
-[sub_resource id="StandardMaterial3D_skin" type="StandardMaterial3D"]
-albedo_color = Color(1, 0.8, 0.7, 1)
-
-[sub_resource id="StandardMaterial3D_tie" type="StandardMaterial3D"]
-albedo_color = Color(0.8, 0, 0, 1)
-
-[gd_resource type="GDScript" id="1_controller" path="res://scripts/PlayerController.gd"]
