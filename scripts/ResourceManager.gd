@@ -30,7 +30,7 @@ func update_resource(name: String, amount: float) -> float:
 			push_error("Попытка обновить несуществующий ресурс: ", name)
 			return -1.0
 
-	emit resources_updated.emit(name, get(name))
+	resources_updated.emit(name, get(name))
 	return get(name)
 
 # Возвращает словарь со всеми текущими значениями ресурсов
