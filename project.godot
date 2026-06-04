@@ -4,10 +4,10 @@ run/main_scene="res://scenes/MainScene.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 
 [autoload]
-ResourceManager="res://scripts/ResourceManager.gd"
-LawGenerator="res://scripts/LawGenerator.gd"
-GameManager="res://scripts/GameManager.gd"
-RagdollManager="res://scripts/RagdollManager.gd"
+ResourceManager="*res://scripts/ResourceManager.gd"
+LawGenerator="*res://scripts/LawGenerator.gd"
+GameManager="*res://scripts/GameManager.gd"
+RagdollManager="*res://scripts/RagdollManager.gd"
 
 [display]
 window/size/viewport_width=1280
