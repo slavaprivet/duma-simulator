@@ -1,6 +1,3 @@
-# HUD.gd
-# Управляет отображением интерфейса и связью с GameManager.
-
 extends CanvasLayer
 
 @onready var budget_label = $TopPanel/BudgetLabel
@@ -15,13 +12,17 @@ func _ready():
 	GameManager.law_generated.connect(_on_law_generated)
 	
 	# Подключаем кнопки
-	$BottomPanel/AcceptButton.pressed.connect(func(): GameManager.on_accept_law())
-	$BottomPanel/VoteButton.pressed.connect(func(): GameManager.on_vote())
-	$BottomPanel/DodgeButton.pressed.connect(func(): GameManager.on_dodge())
-	$BottomPanel/BribeButton.pressed.connect(func(): GameManager.on_bribe())
+	$BottomPanel/AcceptButton.pressed.connect(_on_accept_pressed)
+	$BottomPanel/BribeButton.pressed.connect(_on_bribe_pressed)
 	
 	# Инициализируем значения
 	_update_all_labels()
+
+func _on_accept_pressed():
+	GameManager.on_accept_law()
+
+func _on_bribe_pressed():
+	GameManager.on_bribe()
 
 func _on_resources_updated(_name, _value):
 	_update_all_labels()
@@ -31,7 +32,7 @@ func _on_law_generated(text):
 
 func _update_all_labels():
 	var res = ResourceManager.get_all_resources()
-	budget_label.text = "Бюджет: %d ₽" % int(res.budget)
-	rating_label.text = "Рейтинг: %d%%" % int(res.rating)
-	hate_label.text = "Ненависть: %d%%" % int(res.hate)
-	energy_label.text = "Бодрость: %d%%" % int(res.energy)
+	budget_label.text = "Бюджет: " + str(int(res["budget"])) + " руб."
+	rating_label.text = "Рейтинг: " + str(int(res["rating"])) + "%"
+	hate_label.text = "Ненависть: " + str(int(res["hate"])) + "%"
+	energy_label.text = "Бодрость: " + str(int(res["energy"])) + "%"
